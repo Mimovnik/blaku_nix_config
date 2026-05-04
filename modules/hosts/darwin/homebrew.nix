@@ -35,6 +35,7 @@
           "stats"
           "termius"
           "wispr-flow"
+          "codex"
         ];
         masApps = {
           Xcode = 497799835;

@@ -104,6 +104,8 @@
           csr = "claude --model claude-sonnet-4-6 --dangerously-skip-permissions --resume";
           co = "claude --model claude-opus-4-7 --dangerously-skip-permissions";
           cor = "claude --model claude-opus-4-7 --dangerously-skip-permissions --resume";
+          cx = "codex --model gpt-5.5 --sandbox danger-full-access --ask-for-approval never";
+          cxr = "codex resume --last --model gpt-5.5 --sandbox danger-full-access --ask-for-approval never";
           nd = "nix develop";
         };
 

@@ -66,6 +66,7 @@ in
         starship
         claudeCode
         claudeConfig
+        codexConfig
         aerospace
       ];
     };
