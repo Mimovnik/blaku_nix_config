@@ -87,7 +87,11 @@
           '';
           nix.body = ''
             if test "$argv[1]" = "develop"
-              command nix develop -c (status fish-path) $argv[2..]
+              if test (count $argv) -ge 2; and not string match -q -- '-*' $argv[2]
+                command nix develop $argv[2] -c (status fish-path) $argv[3..]
+              else
+                command nix develop -c (status fish-path) $argv[2..]
+              end
             else
               command nix $argv
             end

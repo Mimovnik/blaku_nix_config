@@ -56,6 +56,11 @@
         chown "${primaryUser}" "${screenshotsDir}"
       '';
 
+      nix.settings = {
+        trusted-substituters = [ "https://cache.dartkit.pl/dartkitos" ];
+        trusted-public-keys = [ "dartkitos:qbEVIC7PCAV2tfg+nUbUT9LqK30r6sdh9vOOcoiag40=" ];
+      };
+
       security.pam.services.sudo_local.touchIdAuth = true;
 
       programs.fish.enable = true;
