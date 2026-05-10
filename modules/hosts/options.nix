@@ -1,10 +1,5 @@
-{
-  lib,
-  ...
-}:
-
-with lib;
-let
+{lib, ...}:
+with lib; let
   hostOptions = {
     name = mkOption {
       type = types.str;
@@ -26,7 +21,6 @@ let
             type = types.str;
             example = "22.05";
             description = "NixOS state version";
-
           };
           darwin = mkOption {
             type = types.int;
@@ -61,8 +55,7 @@ let
       description = "If Home Manager";
     };
   };
-in
-{
+in {
   flake.modules.nixos.base = {
     options.host = hostOptions;
     config.host.isNixOS = lib.mkDefault true;

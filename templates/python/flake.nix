@@ -7,39 +7,40 @@
     systems.url = "github:nix-systems/default";
   };
 
-  outputs =
-    inputs@{ flake-parts, systems, ... }:
-    flake-parts.lib.mkFlake { inherit inputs; } {
+  outputs = inputs @ {
+    flake-parts,
+    systems,
+    ...
+  }:
+    flake-parts.lib.mkFlake {inherit inputs;} {
       systems = import systems;
 
-      perSystem =
-        { pkgs, ... }:
-        {
-          devShells.default = pkgs.mkShellNoCC {
-            packages = with pkgs; [
-              python312
-              uv
-            ];
+      perSystem = {pkgs, ...}: {
+        devShells.default = pkgs.mkShellNoCC {
+          packages = with pkgs; [
+            python312
+            uv
+          ];
 
-            shellHook = ''
-              # force uv to use Nix Python
-              export UV_PYTHON=${pkgs.python312}/bin/python3
+          shellHook = ''
+            # force uv to use Nix Python
+            export UV_PYTHON=${pkgs.python312}/bin/python3
 
-              # never auto-download Python
-              export UV_PYTHON_PREFERENCE="only-system"
-              export UV_PYTHON_DOWNLOADS="never"
+            # never auto-download Python
+            export UV_PYTHON_PREFERENCE="only-system"
+            export UV_PYTHON_DOWNLOADS="never"
 
-              # prevent Nix packages leaking into venv
-              unset PYTHONPATH
+            # prevent Nix packages leaking into venv
+            unset PYTHONPATH
 
-              if [ -f uv.lock ]; then
-                uv sync --frozen
-              else
-                uv sync
-              fi
-              . .venv/bin/activate
-            '';
-          };
+            if [ -f uv.lock ]; then
+              uv sync --frozen
+            else
+              uv sync
+            fi
+            . .venv/bin/activate
+          '';
         };
+      };
     };
 }

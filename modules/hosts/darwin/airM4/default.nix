@@ -2,9 +2,7 @@
   config,
   inputs,
   ...
-}:
-
-let
+}: let
   host = {
     name = "airM4";
     user.name = "bartekbrzyski";
@@ -14,11 +12,10 @@ let
     };
     system = "aarch64-darwin";
   };
-in
-{
+in {
   flake.darwinConfigurations.airM4 = inputs.nix-darwin.lib.darwinSystem {
     system = host.system;
-    specialArgs = { inherit inputs; };
+    specialArgs = {inherit inputs;};
     modules = with config.flake.modules.darwin; [
       base
       airM4

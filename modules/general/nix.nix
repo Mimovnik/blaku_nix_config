@@ -1,9 +1,4 @@
-{
-  inputs,
-  ...
-}:
-{
-
+{inputs, ...}: {
   flake.modules.darwin.base = {
     nix = {
       extraOptions = ''
