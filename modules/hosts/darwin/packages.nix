@@ -11,6 +11,7 @@
     environment.systemPackages = with pkgs; [
       curl
       wget
+      gh
       alejandra
       nixd
       nh

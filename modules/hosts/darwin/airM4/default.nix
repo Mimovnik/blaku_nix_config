@@ -37,6 +37,9 @@ in {
         claudeCode
         claudeConfig
         codexConfig
+        sops
+        openclaw
+        openclawLocal
         aerospace
       ];
     };
