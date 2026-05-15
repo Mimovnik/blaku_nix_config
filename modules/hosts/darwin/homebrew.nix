@@ -9,7 +9,13 @@
 
     homebrew = {
       enable = true;
-      taps = ["steipete/tap"];
+      taps = [
+        "steipete/tap"
+        "tw93/tap"
+      ];
+      brews = [
+        "mole"
+      ];
       casks = [
         "discord"
         "kitty"
@@ -31,9 +37,6 @@
         "wispr-flow"
         "codex"
       ];
-      masApps = {
-        Xcode = 497799835;
-      };
       onActivation.cleanup = "zap";
       onActivation.extraFlags = ["--verbose"];
     };
