@@ -18,6 +18,7 @@
     darwinAliases = {
       nrs = "nh darwin switch ${nixConfigDir}#${host.name}";
       nrb = "sudo darwin-rebuild --rollback";
+      openclaw-restart = "launchctl kickstart -k gui/(id -u)/com.steipete.openclaw.gateway";
     };
 
     nixosAliases = {
