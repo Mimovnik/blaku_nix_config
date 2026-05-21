@@ -291,11 +291,11 @@
     "personal-agent": {
       "flake": false,
       "locked": {
-        "lastModified": 1778951871,
-        "narHash": "sha256-MomcvBsif5/1K+dZ7bW2xQJHKyV1MxqtNrXeIeKkHec=",
-        "ref": "refs/heads/master",
-        "rev": "2f173311b84a4f9800adba9da7cbdcf5fe889c4c",
-        "revCount": 11,
+        "lastModified": 1779085257,
+        "narHash": "sha256-Uoe430WnJh/a5R3XF00/oEcI47dosQV3BGFfqS9bkic=",
+        "ref": "refs/heads/main",
+        "rev": "3e2d12278fd0cf0572a18bc8340ade8d72372361",
+        "revCount": 16,
         "type": "git",
         "url": "ssh://git@github.com/Blaku03/personal-agent.git"
       },

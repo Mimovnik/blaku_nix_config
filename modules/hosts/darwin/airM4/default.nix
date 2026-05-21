@@ -40,6 +40,7 @@ in {
         sops
         openclaw
         openclawLocal
+        ohMyPi
         aerospace
       ];
     };

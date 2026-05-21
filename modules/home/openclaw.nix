@@ -57,7 +57,8 @@
               };
               # Tasks themselves live in HEARTBEAT.md (workspace).
               # These three fields are the *fallback* destination for tasks that don't specify their own.
-              to = "1504973860926394530";
+              # Keep heartbeat away from #general; routine alerts belong in #calendar.
+              to = "1504973943918821406";
               target = "discord";
               accountId = "default";
             };
@@ -66,6 +67,11 @@
           commitments = {
             enabled = true;
             maxPerDay = 3;
+          };
+
+          plugins.entries."memory-core".config.dreaming = {
+            enabled = true;
+            timezone = "Europe/Warsaw";
           };
 
           gateway = {

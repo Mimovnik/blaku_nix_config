@@ -7,6 +7,7 @@
         email = "the.bainow03@gmail.com";
       };
       settings.push.autoSetupRemote = true;
+      settings.init.defaultBranch = "main";
       ignores = [
         ".DS_Store"
         "**/.claude/settings.local.json"

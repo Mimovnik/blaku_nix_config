@@ -36,6 +36,7 @@
         "termius"
         "wispr-flow"
         "codex"
+        "anki"
       ];
       onActivation.cleanup = "zap";
       onActivation.extraFlags = ["--verbose"];

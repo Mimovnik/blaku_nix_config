@@ -15,6 +15,7 @@
       alejandra
       nixd
       nh
+      nix-update
       fastfetch
       awscli2
       just-lsp
