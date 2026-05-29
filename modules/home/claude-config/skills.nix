@@ -229,5 +229,41 @@
         - **"Boundary"**: overloaded with DDD's bounded context. Say **seam** or **interface**.
       '';
     };
+
+    home.file.".claude/skills/docling/SKILL.md" = {
+      text = ''
+        ---
+        name: docling
+        description: Convert documents (PDF, DOCX, PPTX, XLSX, HTML, scanned images) into clean Markdown so their content can be read and analyzed. Use whenever the user asks to read, summarize, extract from, or answer questions about a document file.
+        ---
+
+        # docling
+
+        `docling` converts documents into structured Markdown — preserving headings, tables and lists far better than reading the raw file. Use it whenever the user points at a document and wants its content analyzed.
+
+        ## When to use
+
+        Trigger this skill when the user wants you to read, summarize, extract from, or answer questions about a document file: PDF, DOCX, PPTX, XLSX, HTML, or a scanned image. Especially for PDFs and scans, where reading the raw file loses tables and structure.
+
+        ## How to use
+
+        1. Convert into a temp directory so the project stays clean:
+           ```
+           out=$(mktemp -d)
+           docling --to md --output "$out" path/to/document.pdf
+           ```
+           The result is `$out/<document-stem>.md`.
+        2. Read that Markdown file.
+        3. Carry out the user's actual request from the converted content.
+
+        ## Notes
+
+        - Without `--output`, docling writes the result into the current directory — always pass `--output` to a temp dir.
+        - Scanned PDFs and images: OCR runs automatically. Force it with `--ocr`, skip it with `--no-ocr`.
+        - Multiple files (or a whole directory) can be passed in one call.
+        - For structured downstream processing, `--to json` keeps the full document tree.
+        - The first run downloads model weights to `~/.cache` — a one-time cost.
+      '';
+    };
   };
 }

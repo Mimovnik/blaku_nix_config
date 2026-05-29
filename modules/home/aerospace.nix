@@ -75,6 +75,21 @@
           "alt-r" = "mode resize";
         };
 
+        workspace-to-monitor-force-assignment = {
+          "1" = "main";
+          "2" = "main";
+          "3" = "main";
+          "4" = "main";
+          "5" = "secondary";
+          "6" = "secondary";
+          "7" = "secondary";
+          "8" = "secondary";
+          "9" = "secondary";
+          "terminal" = "main";
+          "browser" = "main";
+          "discord" = "secondary";
+        };
+
         mode.resize.binding = {
           left = "resize width -50";
           right = "resize width +50";

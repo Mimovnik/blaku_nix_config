@@ -20,6 +20,7 @@
       awscli2
       just-lsp
       pkgsUnstable.gemini-cli
+      docling
     ];
 
     nix.package = pkgs.lixPackageSets.stable.lix;
