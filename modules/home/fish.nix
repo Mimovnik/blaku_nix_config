@@ -11,18 +11,23 @@
       else "/home/${host.user.name}";
     nixConfigDir = "${homeDir}/.config/nix";
 
-    sharedAliases = {
-      nrup = "nix flake update --flake ${nixConfigDir}";
-    };
+    # Custom packages that pin an upstream version/hash and therefore can't be
+    # bumped by `nix flake update`. They are refreshed by `nrup` via nix-update.
+    # Add new flake package attrs here as they appear.
+    customPackages = ["oh-my-pi"];
+
+    # The `nh` switch command for this host (used by the `nrs` function below).
+    nrsCmd =
+      if (host.isDarwin or false)
+      then "nh darwin switch ${nixConfigDir}#${host.name}"
+      else "nh os switch ${nixConfigDir}#${host.name}";
 
     darwinAliases = {
-      nrs = "nh darwin switch ${nixConfigDir}#${host.name}";
       nrb = "sudo darwin-rebuild --rollback";
       openclaw-restart = "launchctl kickstart -k gui/(id -u)/com.steipete.openclaw.gateway";
     };
 
     nixosAliases = {
-      nrs = "nh os switch ${nixConfigDir}#${host.name}";
       nrb = "sudo nixos-rebuild --rollback";
     };
   in {
@@ -30,8 +35,7 @@
       enable = true;
 
       shellAliases =
-        sharedAliases
-        // lib.optionalAttrs (host.isDarwin or false) darwinAliases
+        lib.optionalAttrs (host.isDarwin or false) darwinAliases
         // lib.optionalAttrs (host.isNixOS or false) nixosAliases;
 
       interactiveShellInit = ''
@@ -43,6 +47,30 @@
       '';
 
       functions = {
+        # Rebuild + switch. Ask for the sudo password up front (and keep the
+        # credential alive during the build) so the long build/download doesn't
+        # block waiting for a password at activation time. NH_SHOW_ACTIVATION_LOGS
+        # restores the activation output (setting up users, etc.) that nh hides.
+        nrs.body = ''
+          sudo -v; or return $status
+          fish -c 'while sudo -n -v 2>/dev/null; sleep 50; end' &
+          set -l keepalive $last_pid
+          NH_SHOW_ACTIVATION_LOGS=1 ${nrsCmd} $argv
+          set -l rc $status
+          kill $keepalive 2>/dev/null
+          return $rc
+        '';
+        # Update everything: pinned custom packages (via nix-update) + flake inputs.
+        nrup.body = ''
+          pushd ${nixConfigDir}
+          for pkg in ${lib.concatStringsSep " " customPackages}
+            echo "==> nix-update $pkg"
+            command nix-update --flake --version=stable $pkg
+          end
+          echo "==> nix flake update"
+          command nix flake update
+          popd
+        '';
         back.body = "nohup $argv >/dev/null 2>&1 &";
         stay.body = ''
           if test -f /tmp/.stay_sleep
@@ -106,8 +134,8 @@
         nfi = "nix flake init -t ~/.config/nix#default";
         cs = "claude --model claude-sonnet-4-6 --dangerously-skip-permissions";
         csr = "claude --model claude-sonnet-4-6 --dangerously-skip-permissions --resume";
-        co = "claude --model claude-opus-4-7 --dangerously-skip-permissions";
-        cor = "claude --model claude-opus-4-7 --dangerously-skip-permissions --resume";
+        co = "claude --model claude-opus-4-8 --dangerously-skip-permissions";
+        cor = "claude --model claude-opus-4-8 --dangerously-skip-permissions --resume";
         cx = "codex --model gpt-5.5 --sandbox danger-full-access --ask-for-approval never";
         cxr = "codex resume --last --model gpt-5.5 --sandbox danger-full-access --ask-for-approval never";
         nd = "nix develop";
@@ -137,7 +165,7 @@
     home.sessionVariables = {
       VISUAL = "nvim";
       ANTHROPIC_DEFAULT_SONNET_MODEL = "claude-sonnet-4-6";
-      ANTHROPIC_DEFAULT_OPUS_MODEL = "claude-opus-4-7";
+      ANTHROPIC_DEFAULT_OPUS_MODEL = "claude-opus-4-8";
     };
   };
 }

@@ -5,11 +5,11 @@ let
   mkOhMyPi = pkgs:
     pkgs.stdenvNoCC.mkDerivation rec {
       pname = "oh-my-pi";
-      version = "15.2.4";
+      version = "15.5.15";
 
       src = pkgs.fetchurl {
         url = "https://github.com/can1357/oh-my-pi/releases/download/v${version}/omp-darwin-arm64";
-        hash = "sha256-+K4lcFot/qxymeWf5ML8TDhEkZe+AfH0lsksja+fUvQ=";
+        hash = "sha256-Pp0CNGzYRr2zuZ9axT2melv07FFqfdkohfYQQmvSjYg=";
       };
 
       dontUnpack = true;
