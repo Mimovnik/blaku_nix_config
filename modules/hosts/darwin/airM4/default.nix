@@ -19,7 +19,7 @@ in {
     modules = with config.flake.modules.darwin; [
       base
       airM4
-      # linux-builder
+      linux-builder
     ];
   };
 

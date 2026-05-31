@@ -1,5 +1,18 @@
 # nix_config
 
+## Linux-builder
+
+Domyślnie linux-builder (do budowania paczek linuxowych na macu) zajmuje zasoby nawet, gdy nic nie jest budowane.
+
+`lbctl` (linux-builder control) to wrapper na `launchctl` do zarządzania linux-builderem.
+
+Dostępne komendy:
+
+- `lbctl start`
+- `lbctl stop`
+- `lbctl restart`
+- `lbctl status`
+
 ## Bootstrap nowej maszyny
 
 1. **SSH key** — wgraj `~/.ssh/id_ed25519` (z 1Password / starego maca), `chmod 600`.

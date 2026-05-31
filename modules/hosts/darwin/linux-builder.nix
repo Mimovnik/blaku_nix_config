@@ -1,5 +1,5 @@
 {
-  flake.modules.darwin.linux-builder = {
+  flake.modules.darwin.linux-builder = {pkgs, ...}: {
     nix.linux-builder = {
       enable = true;
       ephemeral = true;
@@ -24,5 +24,12 @@
         nix.settings.cores = 0;
       };
     };
+
+    environment.systemPackages = [
+      (pkgs.writeShellApplication {
+        name = "lbctl";
+        text = builtins.readFile ./lbctl.sh;
+      })
+    ];
   };
 }
